@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Dhātu mango game</title>
+<meta name="claude:search" content="Sanskrit verb conjugation game. An English meaning such as 'they went' appears and the player picks the mango with the right verb form in Devanagari and IAST. 35 roots from all ten classes, parasmaipada and atmanepada, all ten lakaras, passive, krdanta participles, causative and desiderative. Tabs that explain pada and the ten lakaras with examples and show shared endings, full tinanta tables, memory lines and rules on prefixes that change the pada; a dhatu rupa quiz and drill.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Sans:wght@400;600;800&family=Tiro+Devanagari+Sanskrit&display=swap">
+<style>
+:root{color-scheme:light dark;--sky:light-dark(#8fdcf0,#13214d);--sky2:light-dark(#e2f6e6,#2f3f78);--ink:light-dark(#3b1d0c,#fff3d6);--hill:light-dark(#8fcf8a,#1f4a52);--hill2:light-dark(#5fb06b,#17383f);--leaf:light-dark(#2f8a45,#145039);--leaf2:light-dark(#49a955,#1e6a48);--bark:light-dark(#7a4a28,#4a2d1d);--board:light-dark(#fffaf0,#3a2116);--hot:light-dark(#b3182d,#ffb52e);--hotink:light-dark(#fff,#3b1d0c);--sun:light-dark(#ffe27a,#f4f1dc)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--sky2);color:var(--ink);font:16px/1.5 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
+nav{position:sticky;top:0;z-index:9;display:flex;gap:6px;padding:8px max(3vw,14px);background:var(--leaf);overflow-x:auto}nav button{flex:none}
+.view{padding:28px max(4vw,16px) 60px}.view>*{max-width:1100px;margin-inline:auto}.view h1{font-size:clamp(30px,5vw,44px);margin-bottom:8px}.view p{max-width:70ch;margin-top:0;margin-bottom:14px}.view>p,.view>h1{max-width:1100px}
+#mean{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}#mean button{font-size:18px;font-weight:600;padding:8px 18px}#cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}#cards>div{background:var(--board);border:4px solid var(--bark);border-radius:12px;padding:16px 18px}#cards h2{font-size:24px;margin-bottom:4px}#cards section+section{border-top:1.5px solid var(--bark);margin-top:12px;padding-top:12px}#cards .deva{font-size:22px;line-height:1.4;display:block}#cards b{color:var(--hot);font-size:20px}#cards small{font-size:14px;display:block}
+.sw{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}#fg .t.eq{background:#8f1028;color:#fff}#fg .t.eq b{color:#ffe07a}#fg .t.dep{background:#ffe9a3}#fg .t strong{font-size:clamp(17px,2.2vw,24px);line-height:1.2}#fg .t em{font-style:normal;font-size:13px;font-weight:600}#fg .t small{font-size:13px;line-height:1.35}
+#fold{background:#f7c62f;color:#430a1b;border-radius:14px;padding:clamp(12px,2.4vw,26px)}#fg{display:grid;grid-template-columns:minmax(74px,.8fr) repeat(3,minmax(0,1.2fr));grid-template-rows:auto repeat(8,minmax(56px,auto));gap:5px}
+#fg .h{font-weight:800;text-align:center}#fg .r{align-self:center;font-weight:600;font-size:14px;line-height:1.25}#fg .r small{display:block;font-weight:400;font-size:13px}#fg .t{background:#fff;border-radius:8px;display:grid;align-content:center;justify-items:center;text-align:center;padding:5px 3px;line-height:1.3;overflow-wrap:anywhere}#fg .t.x{background:#ffe9a3}#fg .t .deva{font-size:clamp(17px,2.2vw,25px)}#fg .t span+span{font-size:14px}#fg .t b{color:#b3182d}#fold p{margin:14px 0 0;font-weight:600}
+.words{display:grid;gap:12px;margin-bottom:18px}.words div{display:flex;gap:8px;align-items:center;overflow-x:auto;padding:3px 3px 3px 0}.words b{flex:none;width:84px;position:sticky;left:0;background:var(--sky2);align-self:stretch;display:grid;align-items:center;font-size:14px}.words button{flex:none}.words button{padding:4px 12px;font-size:18px}
+table{width:100%;border-collapse:collapse;background:var(--board);border:4px solid var(--bark)}th,td{padding:10px 12px;text-align:left;border-top:1.5px solid var(--bark);font-weight:400;vertical-align:top;overflow-wrap:anywhere}thead th{font-weight:600;background:var(--leaf);color:#fff}td .deva{display:block;font-size:24px;line-height:1.3}tbody th b{display:block}
+.rg{margin-top:26px}.rg h2{font-size:26px;margin-bottom:8px}.rg ul{margin:0;padding:0;list-style:none;background:var(--board);border:4px solid var(--bark);border-radius:12px}
+.rg li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:4px 24px;padding:14px 18px}.rg li+li{border-top:1.5px solid var(--bark)}.rg .deva{font-size:21px;line-height:1.4;display:block}.rg b{color:var(--hot)}
+#stage{position:relative;min-height:max(calc(100svh - 60px),660px);overflow:hidden;background:linear-gradient(var(--sky),var(--sky2) 75%);display:flex;flex-direction:column;isolation:isolate}
+#bg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.deva{font-family:"Tiro Devanagari Sanskrit","Nirmala UI",serif}
+h1,h2,.num{font-family:"Baloo 2","Noto Sans",sans-serif;font-weight:800;line-height:1.05;margin:0}
+button{font:inherit;color:var(--ink);cursor:pointer;min-height:44px;border:2px solid var(--bark);background:var(--board);border-radius:10px;padding:6px 14px}
+button:focus-visible{outline:4px solid var(--hot);outline-offset:3px}
+#top{display:flex;gap:10px 18px;align-items:center;padding:10px max(3vw,14px);color:#fff}
+#top .num{font-size:22px}#time{flex:1;height:14px;border-radius:7px;background:#0005;overflow:hidden}#bar{height:100%;width:100%;background:#ffd23f;transform-origin:left}
+#top button{padding:2px 12px}
+#tree{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px clamp(8px,3vw,44px);max-width:1080px;width:100%;margin:0 auto;padding:clamp(60px,12vh,120px) 16px 12px;align-content:start}
+.m{position:relative;border:0;aspect-ratio:1/1.08;width:min(100%,205px);justify-self:center;display:grid;align-content:center;justify-items:center;line-height:1.25;padding:10px;color:#43150a;border-radius:47% 53% 58% 42%/42% 46% 54% 58%;background:radial-gradient(circle at 32% 26%,#fff2a6 0 6%,#ffd84d 26%,#ffac33 66%,#ee6f2d 100%);box-shadow:inset -9px -12px 0 #d6482a55;transform-origin:50% -40px}
+.m:nth-child(even){margin-top:34px}
+.m::before{content:"";position:absolute;bottom:97%;left:50%;width:5px;height:70px;margin-left:-3px;background:var(--bark)}
+.m::after{content:"";position:absolute;bottom:98%;left:52%;width:52px;height:21px;background:var(--leaf2);border-radius:0 100% 0 100%;transform:rotate(12deg)}
+.m .deva{font-size:clamp(20px,2.5vw,29px);overflow-wrap:anywhere}.m small{font-size:14px;font-weight:600;overflow-wrap:anywhere}
+.m:hover{filter:brightness(1.06)}.m.right{outline:6px solid #fff;outline-offset:3px;box-shadow:0 0 0 14px #2f8a45}.m.wrong{filter:grayscale(.75);animation:shake .4s}.m[disabled]{cursor:default}
+@keyframes shake{25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+#sign{position:relative;margin:0 auto 34px;width:min(680px,calc(100% - 28px));background:var(--board);border:4px solid var(--bark);border-radius:14px;padding:16px clamp(16px,4vw,32px) 18px;text-align:center;min-height:168px;display:grid;align-content:center;justify-items:center}
+#tn,#cn{font-family:"Noto Sans",sans-serif}#ask{font-family:"Noto Sans",sans-serif;font-weight:800;font-size:clamp(30px,5vw,46px);line-height:1.1}#ask.s{font-size:clamp(24px,3.6vw,34px)}#ask b{color:var(--hot);text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px}
+#word .deva{font-size:24px}#tip{margin:8px 0 0}#tip .deva{font-size:22px;display:block}#tip:empty{display:none}
+#go{margin-top:10px;background:var(--hot);color:var(--hotink);border-color:var(--hot);font-weight:600}
+#bird{position:absolute;left:0;top:0;width:112px;height:100px;pointer-events:none;z-index:3;transition:transform .42s cubic-bezier(.4,0,.3,1)}
+#bird .w{transform-origin:58px 46px}#bird.fly .w{animation:flap .14s infinite alternate}@keyframes flap{to{transform:rotate(-48deg)}}
+#menu{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:16px;background:#0006;overflow:auto}
+#card{background:var(--board);border:4px solid var(--bark);border-radius:16px;padding:clamp(18px,4vw,34px);width:min(700px,100%);max-height:none}
+#card h1{font-size:clamp(32px,5vw,46px);margin-bottom:8px}#card p{margin:0 0 12px;max-width:62ch}#card h2{font-size:19px;margin:14px 0 8px}
+#lv{display:grid;grid-template-columns:repeat(auto-fill,minmax(134px,1fr));gap:8px}#lv button{text-align:left;line-height:1.3}#lv small{display:block;font-size:13px}
+#gw{display:flex;flex-wrap:wrap;gap:0 28px}.op{display:flex;flex-wrap:wrap;gap:8px}[aria-pressed=true]{background:var(--hot);color:var(--hotink);border-color:var(--hot)}
+#start{position:sticky;bottom:0;box-shadow:0 0 0 8px var(--board);margin-top:18px;width:100%;min-height:54px;font-size:20px;font-weight:600;background:#2a7a3d;color:#fff;border-color:#2a7a3d}
+#res ul{margin:0 0 8px;padding:0;list-style:none}#res li{padding:8px 0;border-top:1.5px solid var(--bark)}#res .deva{font-size:20px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px;margin-top:14px}.tile{background:#f7c62f;color:#430a1b;border-radius:14px;padding:14px}.tile h3{font:800 22px/1.2 "Noto Sans",sans-serif;margin:0 0 8px}.tile h3 small{font-size:14px;font-weight:600}.tile p{margin:10px 0 0;font-size:14px}
+.g3{display:grid;grid-template-columns:30px repeat(3,minmax(0,1fr));gap:4px}.g3 i{font-style:normal;font-weight:600;font-size:13px;align-self:center;text-align:center}.g3 .t{background:#fff;border-radius:7px;padding:6px 3px;text-align:center;display:grid;align-content:center;min-height:52px;font-size:13px;line-height:1.3;overflow-wrap:anywhere}.g3 .t .deva{font-size:18px}.g3 .t b{color:#b3182d}.g3 .t small{font-size:12px}.g3 .t.eq{background:#8f1028;color:#fff;font-weight:600;font-size:15px}.g3 .t.eq .deva,.g3 .t.dep .deva{font-size:21px;font-weight:400}.g3 .t.dep{background:#ffe9a3;font-weight:600;font-size:15px}
+#tn{font-size:28px;margin-block:6px 10px}.m.long .deva{font-size:clamp(17px,1.9vw,22px)}.m.long small{font-size:12px}#table table{table-layout:fixed}
+#duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}#duo>div{background:#f7c62f;color:#430a1b;border-radius:14px;padding:18px 22px}#duo>div+div{background:#8f1028;color:#fff}#duo h2{font-size:26px;margin-bottom:6px}#duo p{margin-bottom:10px}#duo .deva{font-size:46px;line-height:1.3;display:block}#duo strong{font-size:22px;font-weight:600}#duo b{color:#b3182d;font-weight:800}#duo>div+div b{color:#ffe07a}#duo small{display:block;font-size:15px}#pt{table-layout:fixed}#pt b{color:var(--hot)}#pt th b{color:inherit}#pt+p{margin-top:12px}.pr{display:grid;gap:10px}
+@media(max-width:640px){#duo{gap:8px}#duo>div{padding:14px 12px}#duo h2{font-size:18px}#duo .deva{font-size:34px}nav button{padding:6px 5px!important;font-size:13px!important}nav{gap:3px!important}}
+.nw{white-space:nowrap}.g3 .t.dep{display:block;align-content:center}.g3 .t.dep .deva{display:block}#tmap{display:grid;grid-template-columns:3fr 1.1fr 2fr;gap:8px;margin:4px 0 18px}#tmap>div{border-radius:14px;padding:14px;background:#f7c62f;color:#430a1b}#tmap>div:nth-child(2){background:#8f1028;color:#fff}#tmap>div:nth-child(3){background:#ffac33}#tmap>div:nth-child(4){grid-column:1/-1;background:#fff;color:#430a1b}#tmap h2{font-size:20px;margin-bottom:8px}#tmap .c{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:10px}#tmap .c{grid-template-columns:none}#tmap strong{display:block;font-size:18px}#tmap small{display:block;font-size:14px;line-height:1.35}#tmap .deva{font-size:22px;display:block;line-height:1.4}
+.cmp{table-layout:fixed}.cmp b{color:var(--hot)}.cmp th b{color:inherit}.cmp+p{margin-top:12px}#lx small{font-size:14px}
+@media(max-width:640px){#tmap{grid-template-columns:minmax(0,1fr)}#tmap strong{font-size:16px}#tmap .deva{font-size:20px}#tmap>div:nth-child(4) .c{grid-auto-flow:row;grid-template-columns:1fr 1fr}}
+[hidden]{display:none!important}
+@media(max-width:800px){#cards{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){nav{gap:4px;padding-inline:8px}nav button{padding:6px 7px;font-size:14px}#table,#combined{padding-inline:8px}#fold{padding:10px 8px}#fg{grid-template-columns:70px repeat(3,minmax(0,1fr));gap:4px}#fg .r{font-size:11.5px;letter-spacing:-.03em}#fg .r small{font-size:12px}#fg .t span+span,#fg .t small,#fg .t em{font-size:12px;letter-spacing:-.02em}table{border-width:2px}th,td{padding:8px 4px;font-size:12px;letter-spacing:-.02em}td .deva{font-size:17px;letter-spacing:0}.rg li{grid-template-columns:minmax(0,1fr);padding:14px}#tree{grid-template-columns:1fr 1fr;gap:34px 10px;padding-top:64px}.m{aspect-ratio:1/.8}.m:nth-child(even){margin-top:14px}.m::before{height:50px}#sign{margin-bottom:22px;min-height:150px}#bird{width:84px;height:75px}}
+@media(prefers-reduced-motion:reduce){#bird{transition:none}#bird.fly .w,.m.wrong{animation:none}}
+</style></head><body>
+<nav id="tabs" aria-label="Views"><button data-v="stage" aria-pressed="true">Play</button><button data-v="pada" aria-pressed="false">Pada</button><button data-v="lakara" aria-pressed="false">Lakāras</button><button data-v="remember" aria-pressed="false">Remember</button><button data-v="endings" aria-pressed="false">Endings</button><button data-v="table" aria-pressed="false">Table</button><button data-v="rules" aria-pressed="false">Rules</button></nav>
+<main id="stage">
+<svg id="bg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+<circle cx="985" cy="330" r="74" fill="var(--sun)"/>
+<path d="M0 560Q190 430 420 540T860 500T1200 550V2000H0Z" fill="var(--hill)"/>
+<path d="M0 680Q300 580 620 660T1200 630V2000H0Z" fill="var(--hill2)"/>
+<path d="M-20 90Q250 190 560 130T1220 120V60H-20Z" fill="var(--bark)"/>
+<path d="M0 0H1200V110Q1150 165 1080 125Q1020 185 940 130Q880 180 800 128Q730 178 655 122Q590 175 510 124Q440 180 360 126Q290 178 215 122Q150 175 85 124Q40 160 0 130Z" fill="var(--leaf)"/>
+<path d="M0 0H1200V52Q1130 104 1040 60Q960 110 870 58Q780 106 690 56Q590 106 500 58Q400 108 310 56Q210 104 120 58Q50 96 0 66Z" fill="var(--leaf2)"/>
+</svg>
+<div id="top"><span class="num" id="score">0 of 12</span><div id="time" aria-hidden="true"><div id="bar"></div></div><button id="quit">Levels</button></div>
+<div id="tree"></div>
+<div id="sign"><div id="ask"></div><div id="word"></div><div id="tip" aria-live="polite"></div><button id="go" hidden>Next mango</button></div>
+<svg id="bird" viewBox="0 0 112 100" aria-hidden="true">
+<path d="M66 50Q104 62 110 96Q84 82 58 66Z" fill="#1f7a4a"/><path d="M70 58Q92 72 98 92Q78 78 60 68Z" fill="#2c65b8"/>
+<path d="M22 30Q26 8 46 10Q62 12 62 32Q82 44 76 62Q66 78 46 72Q26 64 28 42Z" fill="#3fb65a"/>
+<path d="M30 45Q28 62 46 72Q60 76 70 68Q48 66 40 42Z" fill="#2f9a4c"/>
+<path d="M29 41Q44 46 62 33L63 38Q46 52 29 46Z" fill="#e0344b"/>
+<path d="M27 20Q8 20 10 38Q14 46 18 38Q20 33 27 34Z" fill="#e02b36"/><path d="M27 34Q20 34 19 40Q24 42 28 39Z" fill="#8f1626"/>
+<circle cx="37" cy="23" r="5.5" fill="#fff"/><circle cx="36" cy="23" r="3" fill="#2a120a"/>
+<path class="w" d="M46 42Q74 40 92 66Q70 74 54 64Q44 54 46 42Z" fill="#1f8a48"/>
+<path d="M44 72V82M54 73V83" stroke="#c9742b" stroke-width="4" stroke-linecap="round"/></svg>
+<div id="menu"><div id="card">
+<div id="intro"><h1>Dhātu mango game</h1><p>Read the meaning and tap the mango with the right verb form. “You” alone means one person. Twelve mangoes make a round.</p></div>
+<div id="res" hidden></div>
+<h2>Level</h2><div id="lv"></div>
+<div id="gw"><div><h2>Pada (see its tab)</h2><div class="op" id="o-pd"></div></div><div><h2>Verbs</h2><div class="op" id="o-kd"></div></div><div><h2>Number</h2><div class="op" id="o-du"></div></div></div>
+<h2>Time for each mango</h2><div class="op" id="o-sp"></div>
+<button id="start">Start</button></div></div>
+</main>
+<section class="view" id="pada" hidden><h1>What is pada?</h1>
+<p>Pada is the set of endings a verb wears. Sanskrit has two sets. The tense and the person stay the same; the endings differ. In some verbs the stem shifts a little too, as in karoti and kurute.</p>
+<div id="duo"><div><h2>Parasmaipada</h2><p>“A word for another.” The result of the action goes to someone else.</p><span class="deva">पचति</span><strong>paca<b>ti</b></strong><small>he cooks, for others</small></div><div><h2>Ātmanepada</h2><p>“A word for oneself.” The result comes back to the doer.</p><span class="deva">पचते</span><strong>paca<b>te</b></strong><small>he cooks, for himself</small></div></div>
+<p>That difference in meaning applies only to verbs that can take both sets. Most verbs are fixed in one set, and then the pada tells you nothing about who benefits. You learn it with the verb, much as you learn the gender of a noun.</p>
+<div class="rg"><h2>The three kinds of verb</h2><ul id="pk"></ul></div>
+<div class="rg"><h2>Same verb, both padas</h2><ul id="pb"></ul></div>
+<div class="rg"><h2>Compare the forms</h2><div class="sw" id="pv"></div><table id="pt"><thead><tr><th></th><th>Parasmaipada</th><th>Ātmanepada</th></tr></thead><tbody id="pf"></tbody></table><p id="pn"></p></div>
+<div class="rg"><h2>A prefix can change the pada</h2><ul id="px"></ul></div>
+<div class="rg"><h2>How to tell which one you are looking at</h2><ul>
+<li><div><b>Look at the last sound</b></div><div>In the present, parasmaipada mostly ends in -i or -ḥ (-ti, -taḥ, -nti, -mi). Ātmanepada ends in -e (-te, -nte, -se, -e, -mahe).</div></li>
+<li><div><b>In the past</b></div><div>Parasmaipada is short: apacat, apacan. Ātmanepada adds a vowel: apacata, apacanta.</div></li>
+<li><div><b>Passive looks like ātmanepada</b></div><div>pacyate, it is cooked, has -te as well. The -ya- after the root usually gives it away. Class 4 verbs also have -ya-, so yudhyate means he fights.</div></li>
+<li><div><b>In real texts</b></div><div>Poets and later writers often use either set for verbs that take both. Read the difference in meaning only when the context supports it.</div></li></ul></div>
+</section>
+<section class="view" id="lakara" hidden><h1>What is a lakāra?</h1>
+<p>A lakāra tells you when an action happens, or whether it is a fact at all: a command, a wish, or something that never came about. English uses helper words such as will, should and would. Sanskrit changes the verb itself.</p>
+<div id="tmap"></div>
+<p>For everyday reading, start with five: laṭ, laṅ, loṭ, vidhiliṅ and lṛṭ. Then learn to recognise liṭ, which fills the epics.</p>
+<div class="rg"><h2>The ten, one by one</h2><ul id="lx"></ul></div>
+<div class="rg"><h2>One verb through all ten</h2><div class="sw" id="lvb"></div><table class="cmp"><tbody id="lf"></tbody></table><p id="ln"></p></div>
+<div class="rg"><h2>Pairs that are easy to mix up</h2><ul>
+<li><div><b>Three pasts: laṅ, liṭ, luṅ</b></div><div>By the grammar, laṅ is before today, liṭ is before today and not seen by the speaker, and luṅ is any past, including today. In most later texts all three simply mean “did”.</div></li>
+<li><div><b>Two futures: lṛṭ, luṭ</b></div><div>lṛṭ is any future. luṭ is a future that is not today, often with śvaḥ, tomorrow. When in doubt, use lṛṭ.</div></li>
+<li><div><b>loṭ or vidhiliṅ</b></div><div>loṭ is direct: gaccha, go! vidhiliṅ is softer or a general rule: gacchet, one should go. vidhiliṅ also covers “might” and “if … were to”.</div></li>
+<li><div><b>vidhiliṅ or āśīrliṅ</b></div><div>Both are called liṅ. bhavet means it should be, or may be. bhūyāt is only a blessing: may it be so.</div></li>
+<li><div><b>lṛṭ or lṛṅ</b></div><div>gamiṣyati, he will go. agamiṣyat, he would have gone, but did not. The a- in front makes it unreal.</div></li></ul></div>
+<div class="rg"><h2>What the names tell you</h2><ul>
+<li><div><b>All begin with l</b></div><div>That is why they are called la-kāra, “the letter l”. The vowel that follows only keeps them apart: laṭ, liṭ, luṭ, lṛṭ, loṭ.</div></li>
+<li><div><b>Names ending in ṅ take the short endings</b></div><div>laṅ, liṅ, luṅ and lṛṅ end in -t, -tām and so on. laṭ and lṛṭ take the long ones: -ti, -taḥ, -anti.</div></li>
+<li><div><b>Four use the present stem</b></div><div>laṭ, laṅ, loṭ and vidhiliṅ share gaccha-. The other six go back to the root gam. Learn a verb’s present stem and you have four lakāras at once.</div></li>
+<li><div><b>Why some books count differently</b></div><div>Pāṇini’s ten include leṭ, found only in the Veda, and count liṅ once. Classical lists drop leṭ and split liṅ into two, which again makes ten.</div></li></ul></div>
+</section>
+<section class="view" id="remember" hidden><h1>How to remember the forms</h1>
+<p>A verb form answers two questions: when, and who. The front and middle of the word tell you when. The end tells you who. Learn those separately and you never need to recite ninety forms.</p>
+<div id="mean"></div><div id="cards"></div>
+<div class="rg"><h2>Shortcuts that cut the work</h2><ul>
+<li><div><b>Two sets of endings, not ten</b></div><div>The long set (-ti, -taḥ, -anti) serves laṭ and lṛṭ. The short set (-t, -tām, -an) serves laṅ, luṅ, lṛṅ and both liṅs. Only loṭ, liṭ and luṭ have their own.</div></li>
+<li><div><b>a- in front means past or unreal</b></div><div>agacchat, agamat, agamiṣyat. Only laṅ, luṅ and lṛṅ have it. If you hear no a-, cross out three of the ten.</div></li>
+<li><div><b>-sya- means future</b></div><div>gamiṣyati, dāsyati. Add a- in front as well and it becomes “would have”: agamiṣyat.</div></li>
+<li><div><b>m, v and m are always “I” and “we”</b></div><div>-mi, -vaḥ, -maḥ in the long set and -am, -va, -ma in the short set. In ātmanepada: -e, -vahe, -mahe.</div></li>
+<li><div><b>s and th are “you”</b></div><div>-si, -thaḥ, -tha. In ātmanepada: -se, -āthe, -dhve. The sound dhv always means “you all” in ātmanepada.</div></li>
+<li><div><b>Ātmanepada turns i into e</b></div><div>-ti becomes -te, -nti becomes -nte, -si becomes -se. In the past, -te becomes -ta and -nte becomes -nta.</div></li>
+<li><div><b>Passive is -ya- with ātmanepada</b></div><div>dṛśyate, kriyate, dīyate. If you know the ātmanepada endings, you already know the passive.</div></li>
+<li><div><b>luṭ is a noun in disguise</b></div><div>gantā, gantārau, gantāraḥ are the forms of kartṛ. For “you” and “I”, add as: gantā + asi, gantā + asmi.</div></li>
+<li><div><b>liṭ says the first sound twice</b></div><div>jagāma, papāta, cakāra, dadau. Verbs of class 10 use -ām with cakāra instead: corayāñcakāra.</div></li>
+<li><div><b>Four laṭ-family tenses share one stem</b></div><div>gaccha gives gacchati, agacchat, gacchatu, gacchet. The other six go back to the root: gam gives gamiṣyati, gantā, jagāma, agamat.</div></li></ul></div>
+</section>
+<section class="view" id="endings" hidden><h1>Endings every verb shares</h1>
+<p>One small table for each lakāra. Red endings are the same for every verb here; stems in a only put their a in front, as in -a-ti. Pale yellow ones change with the kind of stem. After some sounds t turns into ṭ, s into ṣ and n into ṇ. An ending that starts with a vowel joins the last consonant of the stem: गच्छ् + अन्ति gives गच्छन्ति.</p>
+<div class="sw" id="ep"></div><div class="sw" id="ek"></div><div class="tiles" id="eg"></div></section>
+<section class="view" id="table" hidden><h1>Full table of a verb</h1>
+<p>Choose a verb to see all ten lakāras. The coloured part is the ending.</p>
+<div class="words" id="vw"></div><h2 id="tn"></h2><div class="sw" id="tp"></div><p id="tnote"></p><div class="tiles" id="tg"></div>
+<div class="rg"><h2>Words made from this verb</h2><table><tbody id="kb"></tbody></table></div></section>
+<section class="view" id="rules" hidden><h1>Special rules</h1>
+<p>Which pada a verb takes, and the prefixes and small words that force a change. Numbers are sūtras of Pāṇini.</p><div id="rl"></div></section>
+<script>
+/*DATA*/
+/*game*/
+const toks=s=>s.match(/ai|au|[kgcjṭḍtdpb]h|./gu)||[];
+const DV={a:'अ',ā:'आ',i:'इ',ī:'ई',u:'उ',ū:'ऊ',ṛ:'ऋ',ṝ:'ॠ',ḷ:'ऌ',e:'ए',ai:'ऐ',o:'ओ',au:'औ'},DM={a:'',ā:'ा',i:'ि',ī:'ी',u:'ु',ū:'ू',ṛ:'ृ',ṝ:'ॄ',ḷ:'ॢ',e:'े',ai:'ै',o:'ो',au:'ौ'};
+const DC=Object.fromEntries('k kh g gh ṅ c ch j jh ñ ṭ ṭh ḍ ḍh ṇ t th d dh n p ph b bh m y r l v ś ṣ s h'.split(' ').map((c,i)=>[c,[...'कखगघङचछजझञटठडढणतथदधनपफबभमयरलवशषसह'][i]]));
+const deva1=s=>{let o='',c=false;for(const t of toks(s)){if(DC[t]){o+=(c?'्':'')+DC[t];c=true}else if(t in DV){o+=c?DM[t]:DV[t];c=false}else{if(c)o+='्';o+={ṃ:'ं',ḥ:'ः'}[t]??t;c=false}}return o+(c?'्':'')};
+const deva=s=>s.split(/([ ,]+)/).map(x=>/[ ,]/.test(x)?x:deva1(x)).join('');
+const LK=[['laṭ','present'],['laṅ','past'],['loṭ','command'],['vidhiliṅ','should'],['lṛṭ','future'],['luṭ','a later day'],['liṭ','long ago, unseen'],['luṅ','just now'],['āśīrliṅ','blessing'],['lṛṅ','would have']];
+const PN={P:'parasmaipada',A:'ātmanepada',K:'passive'};
+const A4=[1,4,6,10],kind=r=>A4.includes(r.c)&&r.n!=='śru'?'a':'o';
+const C={};for(const r of D){C[r.n]={};for(const m in r.f)C[r.n][m]=r.f[m].map(x=>x.split(' ').map(y=>y.split('/')))}
+const cell=(r,m,l,j)=>C[r.n][m][l][j];
+const uses=(r,l)=>r.n!=='as'||l<4;
+const ew=(r,m)=>r.n==='bhuj'&&m==='P'?['protect','protects','protected','protected','protecting']:r.e;
+const SU=['he','they two','they all','you','you two','you all','I','we two','we all'],OB=['him','those two','them all','','','','me','us two','us all'];
+const isare=j=>j===0?'is':j===6?'am':'are',wawe=j=>j===0||j===6?'was':'were';
+const eng=(r,m,l,j)=>{const[b,s,pa,pp]=ew(r,m),h=`<b>${SU[j]}</b>`,o=`<b>${OB[j]}</b>`,y=`<b>${SU[j]}</b>`,k=m==='K',B=k?'be '+pp:b,be=b==='be';
+ return[k?`${h} ${isare(j)} ${pp}`:be?`${h} ${isare(j)}`:`${h} ${j?b:s}`,k?`${h} ${wawe(j)} ${pp}`:be?`${h} ${wawe(j)}`:`${h} ${pa}`,j>2&&j<6?`${y}, ${B}!`:`let ${o} ${B}`,`${h} should ${B}`,`${h} will ${B}`,`${h} will ${B} on a later day`,k?`${h} ${wawe(j)} ${pp} long ago`:`${h} ${be?wawe(j):pa} long ago`,k?`${h} ${wawe(j)} just ${pp}`:`${h} just ${pa}`,`may ${j>2&&j<6||j<1||j>5?h:h} ${B}! (a blessing)`,`${h} would have ${k?'been '+pp:pp}`][l]};
+// endings: P and A for stems in a, then for other stems; '|' separates endings that depend on the word
+const s2=x=>x.split(' ');
+const END={P:{a:['ati ataḥ anti asi athaḥ atha āmi āvaḥ āmaḥ','at atām an aḥ atam ata am āva āma','atu atām antu a atam ata āni|āṇi āva āma','et etām eyuḥ eḥ etam eta eyam eva ema'],
+ o:['ti taḥ|ṭaḥ anti|ati si|ṣi thaḥ|ṭhaḥ tha|ṭha mi vaḥ maḥ','t|k tām an|uḥ ḥ|k|t tam ta am|ām va ma','tu tām antu|atu hi|dhi|u tam ta āni|āṇi āva āma','yāt yātām yuḥ yāḥ yātam yāta yām yāva yāma'],
+ x:['yati yataḥ yanti yasi yathaḥ yatha yāmi yāvaḥ yāmaḥ','ā ārau āraḥ āsi āsthaḥ āstha āsmi āsvaḥ āsmaḥ','a|au atuḥ uḥ tha|ṭha athuḥ a a|au va ma','t tām|ṭām an|uḥ ḥ tam|ṭam ta|ṭa am|ām va ma','yāt yāstām yāsuḥ yāḥ yāstam yāsta yāsam yāsva yāsma','yat yatām yan yaḥ yatam yata yam yāva yāma']},
+ A:{a:['ate ete ante ase ethe adhve e āvahe āmahe','ata etām anta athāḥ ethām adhvam e āvahi āmahi','atām etām antām asva ethām adhvam ai āvahai āmahai','eta eyātām eran ethāḥ eyāthām edhvam eya evahi emahi'],
+ o:['te āte ate|rate se|ṣe āthe dhve e vahe mahe','ta ātām ata|rata thāḥ āthām dhvam i vahi mahi','tām ātām atām|ratām sva|ṣva āthām dhvam ai āvahai āmahai','īta īyātām īran īthāḥ īyāthām īdhvam īya īvahi īmahi'],
+ x:['yate yete yante yase yethe yadhve ye yāvahe yāmahe','ā ārau āraḥ āse āsāthe ādhve āhe āsvahe āsmahe','e āte ire ṣe āthe dhve|ḍhve e vahe mahe','ta|ṭa|dha ātām|etām ata|anta thāḥ|ṭhāḥ|dhāḥ āthām|ethām dhvam|ḍhvam i|e vahi mahi','īṣṭa īyāstām īran īṣṭhāḥ īyāsthām īdhvam|īḍhvam īya īvahi īmahi','yata yetām yanta yathāḥ yethām yadhvam ye yāvahi yāmahi']}};
+{const y=x=>x.split(' ').map(z=>'y'+z).join(' ');END.K={a:END.A.a.map(y)};END.K.o=END.K.a;END.K.x=END.A.x.map((x,i)=>i===3?x.replace(/^\S+/,'i'):x)}
+const ends=(m,k,l,j)=>(l<4?END[m][k][l]:END[m].x[l-4]).split(' ')[j].split('|');
+// endings without the spellings that only sound rules create, and the part both kinds of stem share
+const san=x=>x.replace(/ṭ/g,'t').replace(/ṣ/g,'s').replace(/ḍ/g,'d').replace(/āṇi/,'āni'),base=(m,k,l,j)=>ends(m,k,l,j).filter((x,i,a)=>!a.slice(0,i).some(y=>san(y)===san(x)));
+const common=(m,k,l,j)=>{const e=base(m,k,l,j);if(e.length>1)return'';if(m==='K'||l>3)return e[0];const o=base(m,k==='a'?'o':'a',l,j);if(o.length>1)return'';if(o[0]===e[0])return e[0];const[a,b]=k==='a'?[e[0],o[0]]:[o[0],e[0]];return a.slice(1)===b&&/^[aā]/.test(a)?b:''};
+const cut=(m,k,l,j,f)=>{const e=ends(m,k,l,j).filter(x=>f.endsWith(x)).sort((a,b)=>b.length-a.length)[0]||'';return[f.slice(0,f.length-e.length),e]};
+const HT=['The present stem takes the long endings','a- goes in front of the present stem, with the short endings','The present stem takes the command endings','The present stem takes -e- (or -yā-, -ī-) before the short endings','-sya- goes before the long endings','-tā goes on the root, like the noun kartṛ','The root says its first sound twice, or changes its vowel; class 10 uses -ām + cakāra','a- goes in front of the root, with the short endings','-yā- (ātmanepada -sī-) goes on the root','a- in front and -sya- inside, with the short endings'];
+// well-known lines: mode, lakāra, person cell, line, source, sense, the form in the line
+const AN=[['P',0,0,'yadā yadā hi dharmasya glānir bhavati','Gītā 4.7','whenever there is a decline of dharma','bhavati'],['P',0,2,'sadā paśyanti sūrayaḥ','Ṛgveda 1.22.20','the wise always see','paśyanti'],['P',0,3,'tat tvam asi','Chāndogya Upaniṣad','you are that','asi'],['P',0,6,'buddhaṃ śaraṇaṃ gacchāmi','Buddhist refuge','I go to the Buddha for refuge','gacchāmi'],
+['A',0,0,'rāmo rājamaṇiḥ sadā vijayate','Rāma prayer','Rāma always wins','vijayate'],['A',0,2,'ye janāḥ paryupāsate','Gītā 9.22','those people who worship','paryupāsate'],['A',0,6,'vande mātaram','song','I salute the mother','vande'],['A',0,8,'tryambakaṃ yajāmahe','Ṛgveda 7.59.12','we worship the three-eyed one','yajāmahe'],
+['P',1,0,'rājā vacanam abravīt','Gītā 1.2','the king spoke these words','abravīt'],['P',1,3,'aśocyān anvaśocas tvam','Gītā 2.11','you grieved for those who need no grief','anvaśocas'],['A',1,2,'kim akurvata sañjaya','Gītā 1.1','what did they do, Sañjaya?','akurvata'],
+['P',2,0,'śubhaṃ bhavatu','blessing','let there be good','bhavatu'],['P',2,2,'lokāḥ samastāḥ sukhino bhavantu','prayer','let all the worlds be happy','bhavantu'],['P',2,3,'satyaṃ vada','Taittirīya Upaniṣad','speak the truth','vada'],['P',2,5,'uttiṣṭhata jāgrata','Kaṭha Upaniṣad','all of you, arise, awake','uttiṣṭhata'],['A',2,3,'tat kuruṣva madarpaṇam','Gītā 9.27','do that as an offering to me','kuruṣva'],['A',2,5,'saṃgacchadhvaṃ saṃvadadhvam','Ṛgveda 10.191.2','all of you, move together, speak together','saṃgacchadhvaṃ'],
+['P',3,0,'uddhared ātmanātmānam','Gītā 6.5','one should lift oneself by oneself','uddhared'],['A',3,0,'svargakāmo yajeta','Vedic rule','one who wants heaven should sacrifice','yajeta'],['P',4,3,'naivaṃ pāpam avāpsyasi','Gītā 2.38','so you will not reach sin','avāpsyasi'],['P',4,6,'mokṣayiṣyāmi mā śucaḥ','Gītā 18.66','I will free you, do not grieve','mokṣayiṣyāmi'],
+['P',6,0,'dhṛtarāṣṭra uvāca','Gītā 1.1','Dhṛtarāṣṭra said','uvāca'],['P',7,3,'mā bhaiṣīḥ','common saying','do not fear (after mā the a- drops)','bhaiṣīḥ'],['K',0,0,'na hanyate hanyamāne śarīre','Gītā 2.20','it is not killed when the body is killed','hanyate']];
+const KR=[['ktvā',e=>`having ${e[3]}`,'having done'],['tumun',e=>`to ${e[0]}`,'to do'],['kta',e=>e[3],'done'],['ktavatu',e=>`one who has ${e[3]}`,'one who has done'],['śatṛ',e=>`while ${e[4]}`,'while doing (parasmaipada)'],['śānac',e=>`while ${e[4]}`,'while doing (ātmanepada)'],['tavya',e=>`must be ${e[3]}`,'must be done'],['anīyar',e=>`fit to be ${e[3]}`,'fit to be done'],['tṛc',e=>`the one who ${e[1]}`,'the doer'],['lyuṭ',e=>`the act of ${e[4]}`,'the act of doing']];
+const KL={ktvā:['yad gatvā na nivartante','Gītā 15.6'],tumun:['draṣṭum icchāmi te rūpam','Gītā 11.3'],kta:['naṣṭo mohaḥ smṛtir labdhā','Gītā 18.73'],śatṛ:['paśyañ śṛṇvan spṛśañ jighran','Gītā 5.8'],tavya:['sādhur eva sa mantavyaḥ','Gītā 9.30'],tṛc:['bhartā bhoktā maheśvaraḥ','Gītā 13.22'],lyuṭ:['śravaṇaṃ kīrtanaṃ viṣṇoḥ smaraṇam','Bhāgavata 7.5.23']};
+// prefix, root, meaning, right form, same in the other pada, plural pair, reason, sūtra
+const PX=[['vi','ji','he wins','vijayate','vijayati','vijayante','vijayanti','ji after vi or parā','1.3.19'],['parā','ji','he defeats','parājayate','parājayati','parājayante','parājayanti','ji after vi or parā','1.3.19'],
+['ni','viś','he settles down','niviśate','niviśati','niviśante','niviśanti','viś after ni','1.3.17'],['pra','viś','he enters','praviśati','praviśate','praviśanti','praviśante','viś changes only after ni','1.3.78'],
+['vi','krī','he sells','vikrīṇīte','vikrīṇāti','vikrīṇate','vikrīṇanti','krī after pari, vi or ava','1.3.18'],['pari','krī','he hires','parikrīṇīte','parikrīṇāti','parikrīṇate','parikrīṇanti','krī after pari, vi or ava','1.3.18'],
+['ava','sthā','he stays','avatiṣṭhate','avatiṣṭhati','avatiṣṭhante','avatiṣṭhanti','sthā after sam, ava, pra or vi','1.3.22'],['pra','sthā','he sets out','pratiṣṭhate','pratiṣṭhati','pratiṣṭhante','pratiṣṭhanti','sthā after sam, ava, pra or vi','1.3.22'],
+['ā','dā','he takes','ādatte','ādadāti','ādadate','ādadati','dā after ā, except “opens the mouth”','1.3.20'],['sam','gam','he meets up (no object)','saṃgacchate','saṃgacchati','saṃgacchante','saṃgacchanti','gam after sam, without an object','1.3.29'],
+['ā','gam','he comes','āgacchati','āgacchate','āgacchanti','āgacchante','gam changes only after sam','1.3.78'],['apa','jñā','he denies','apajānīte','apajānāti','apajānate','apajānanti','jñā in the sense of denying','1.3.44'],
+['prati','jñā','he promises','pratijānīte','pratijānāti','pratijānate','pratijānanti','jñā after sam or prati, unless it means “recall with longing”','1.3.46'],['vi','ram','he stops','viramati','viramate','viramanti','viramante','ram after vi, ā or pari turns to parasmaipada','1.3.83'],
+['ā','ram','he rests','āramati','āramate','āramanti','āramante','ram after vi, ā or pari turns to parasmaipada','1.3.83'],['anu','kṛ','he imitates','anukaroti','anukurute','anukurvanti','anukurvate','kṛ after anu or parā, always parasmaipada','1.3.79'],
+['parā','kṛ','he rejects','parākaroti','parākurute','parākurvanti','parākurvate','kṛ after anu or parā, always parasmaipada','1.3.79'],['','jñā + san','he wants to know','jijñāsate','jijñāsati','jijñāsante','jijñāsanti','the wishing form of jñā, śru, smṛ and dṛś','1.3.57'],
+['','śru + san','he wants to hear, he serves','śuśrūṣate','śuśrūṣati','śuśrūṣante','śuśrūṣanti','the wishing form of jñā, śru, smṛ and dṛś','1.3.57'],['','dṛś + san','he wants to see','didṛkṣate','didṛkṣati','didṛkṣante','didṛkṣanti','the wishing form of jñā, śru, smṛ and dṛś','1.3.57'],
+['','bhuj','he eats','bhuṅkte','bhunakti','bhuñjate','bhuñjanti','bhuj when it does not mean protect','1.3.66']];
+const LV=[['Present','laṭ: he goes',[0]],['Past','laṅ: he went',[1]],['Command, should','loṭ and vidhiliṅ',[2,3]],['Future','lṛṭ and luṭ',[4,5]],['The four rare ones','liṭ, luṅ, āśīrliṅ, lṛṅ',[6,7,8,9]],['All ten','any lakāra',[0,1,2,3,4,5,6,7,8,9]],['Passive','it is seen',[0,1,2,3,4],'K'],['Kṛdanta','gone, to go, having gone','k'],['Make and want','he makes, he wants to','d'],['Pada changes','vi + ji and others','x']];
+const rnd=a=>a[Math.random()*a.length|0],shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const modes=(r,s)=>Object.keys(r.f).filter(m=>m!=='K'&&(!s.pd||m===s.pd));
+// passive with I or you only where a person can be the object
+const PO=['dṛś','ji','smṛ','śru','labh','vand','sev','nī','muc','jñā'];
+const vpool=(s,lv,l,j=0)=>LV[lv][3]==='K'?D.filter(r=>r.f.K&&(j<3||PO.includes(r.n))&&(!s.kd||kind(r)===s.kd)).map(r=>[r,'K']):D.filter(r=>uses(r,l)&&(!s.kd||kind(r)===s.kd)).flatMap(r=>modes(r,s).map(m=>[r,m]));
+// four options: the right form, two near it in the same lakāra, one from another lakāra
+const opts=(r,m,l,j)=>{const ok=cell(r,m,l,j),out=[],add=f=>{if(f&&!ok.includes(f)&&!out.includes(f)){out.push(f);return 1}};
+ const near=shuffle([0,1,2,3,4,5,6,7,8].filter(i=>i!==j&&(i%3===j%3||(i/3|0)===(j/3|0))));for(const i of near)if(out.length<2)add(cell(r,m,l,i)[0]);
+ const ls=shuffle((m==='K'?[0,1,2,3,4]:r.n==='as'?[0,1,2,3]:l<4?[0,1,2,3,4]:[0,1,2,3,4,5,6,7,8,9]).filter(x=>x!==l));
+ const om=Object.keys(r.f).filter(x=>x!==m&&x!=='K');if(om.length&&m!=='K'&&Math.random()<.4)add(cell(r,om[0],l,j)[0]);
+ for(const x of ls)if(out.length<3)add(cell(r,m,x,j)[0]);for(const i of near)if(out.length<3)add(cell(r,m,l,i)[0]);
+ return shuffle([ok[0],...out.slice(0,3)])};
+const krs=r=>r.n==='as'?[]:KR.filter(k=>r.k[k[0]]&&(r.f.K||!['tavya','anīyar'].includes(k[0])));
+const kopts=(r,t)=>{const tw={tavya:'anīyar',anīyar:'tavya',śatṛ:'śānac',śānac:'śatṛ'}[t],ok=r.k[t].split('/');return shuffle([ok[0],...shuffle(KR.map(k=>k[0]).filter(k=>r.k[k]&&k!==t&&k!==tw).map(k=>r.k[k].split('/')[0]).filter((f,i,a)=>!ok.includes(f)&&a.indexOf(f)===i)).slice(0,3)])};
+const dvs=r=>Object.keys(r.d).filter(k=>!(k==='caus'&&r.c===10));
+const dopts=(r,k)=>{const ok=r.d[k].split('/'),m=r.f.P?'P':'A',c=[...Object.keys(r.d).filter(x=>x!==k).map(x=>r.d[x].split('/')[0]),cell(r,m,0,0)[0],r.f.K&&cell(r,'K',0,0)[0],cell(r,m,4,0)[0],cell(r,m,3,0)[0]].filter((f,i,a)=>f&&!ok.includes(f)&&a.indexOf(f)===i);return shuffle([ok[0],...shuffle(c).slice(0,3)])};
+// pada tab: sentence pairs [verb, parasmaipada line, sense, atmanepada line, sense, forms used]
+const PB=[['yaj','purohitaḥ yajati','the priest worships, on behalf of someone else','yajamānaḥ yajate','the patron worships, for his own merit','yajati','yajate'],['pac','sūdaḥ odanaṃ pacati','the cook cooks rice for others','devadattaḥ odanaṃ pacate','Devadatta cooks rice for himself','pacati','pacate'],['kṛ','kaṭaṃ karoti','he makes a mat for someone','kaṭaṃ kurute','he makes a mat for himself','karoti','kurute'],['bhuj','rājā mahīṃ bhunakti','the king protects the earth','bālaḥ annaṃ bhuṅkte','the boy eats food','bhunakti','bhuṅkte']];
+const PS=[['bālaḥ gacchati','the boy goes'],['gajaḥ jalaṃ pibati','the elephant drinks water'],['śiṣyaḥ guruṃ sevate','the pupil serves the teacher'],['vīraḥ kīrtiṃ labhate','the hero obtains fame']];
+const PC=[['jayati','he conquers','vijayate','he wins'],['tiṣṭhati','he stands','pratiṣṭhate','he sets out'],['viśati','he enters','niviśate','he settles down'],['ramate','he enjoys','viramati','he stops']];
+// lakāra tab, in LK order: use, how to spot it, line, sense, the form (root, lakāra), sūtra
+const LE=[['What happens now, or what is always true.','No mark of its own: present stem and long endings.','bālaḥ grāmaṃ gacchati','the boy goes to the village','gam','3.2.123'],
+['What happened before today. The ordinary past of stories.','a- in front of the present stem.','bālaḥ hyaḥ grāmam agacchat','yesterday the boy went to the village','gam','3.2.111'],
+['Commands, requests, and “let him”. Also blessings.','-tu, -ntu; for “you”, often the bare stem: gaccha.','bālaḥ grāmaṃ gacchatu','let the boy go to the village','gam','3.3.162'],
+['What should or might be done; rules and advice.','-et for stems in a, -yāt for others.','bālaḥ grāmaṃ gacchet','the boy should go to the village','gam','3.3.161'],
+['What will happen, today or later. The ordinary future.','-sya- or -iṣya- before the long endings.','bālaḥ grāmaṃ gamiṣyati','the boy will go to the village','gam','3.3.13'],
+['What will happen, but not today.','-tā, like the noun kartā.','bālaḥ śvaḥ grāmaṃ gantā','tomorrow the boy will go to the village','gam','3.3.15'],
+['What happened long ago, which the speaker did not see. The past of the epics.','The first sound is said twice.','rāmaḥ vanaṃ jagāma','Rāma went to the forest','gam','3.2.115'],
+['Any past, including earlier today. With mā it forbids: mā gamaḥ, do not go.','a- in front of the root, often with s.','bālaḥ adya grāmam agamat','today the boy went to the village','gam','3.2.110'],
+['Blessings and good wishes only.','-yāt on the root; ātmanepada -sīṣṭa.','bālaḥ sukhī bhūyāt','may the boy be happy','bhū','3.3.173'],
+['What would have happened, but did not. Both halves of the sentence take it.','a- in front and -sya- inside.','yadi bālaḥ agamiṣyat gurum adrakṣyat','if the boy had gone, he would have seen the teacher','gam','3.3.139']];
+/*endgame*/
+const $=i=>document.getElementById(i),N=12;
+let set={lv:0,sp:0,pd:'',kd:'',du:''},best={},weak={};
+try{const j=JSON.parse(localStorage.getItem('dhatu')||'{}');Object.assign(set,j.set);best=j.best||{};weak=j.weak||{}}catch{}
+if(!LV[set.lv])set.lv=0;
+const save=()=>{try{localStorage.setItem('dhatu',JSON.stringify({set,best,weak}))}catch{}};
+const own=i=>typeof LV[i][2]==='string',bkey=i=>i+(own(i)?'':(LV[i][3]?'':set.pd)+set.kd+set.du);
+let g={i:0,ok:0,fast:0,missed:[],seen:[]},q=null,live=false,pend=false,paused=false,left=0,used=0,prev=0,timer=0;
+const move=el=>{const s=$('stage').getBoundingClientRect(),b=$('bird'),r=(el||$('sign')).getBoundingClientRect(),w=b.clientWidth,h=b.clientHeight;
+ const x=el?r.left-s.left+r.width*.62:Math.min(r.right-s.left-w*.8,s.width-w-4),y=el?r.top-s.top-h*.35:r.top-s.top-h*.82;
+ b.style.transform=`translate(${Math.min(x,s.width-w-2)}px,${y}px)`;b.classList.toggle('fly',!!el)};
+const dv=f=>`<span class="deva">${deva(f)}</span>`;
+const present=()=>{g.i++;$('tip').textContent='';$('go').hidden=true;$('ask').innerHTML=q.a;$('ask').className=q.a.replace(/<.*?>/g,'').length>24?'s':'';$('word').innerHTML=q.w;
+ $('tree').innerHTML=q.o.map(f=>`<button class="m${f.length>13?' long':''}" data-f="${f}">${dv(f)}<small>${f}</small></button>`).join('');
+ $('score').textContent=`${g.ok} of ${N}`;move();used=0;left=set.sp;$('time').style.visibility=set.sp?'':'hidden';$('bar').style.transform='';live=true;prev=performance.now()};
+const wpick=(ks)=>{ks=ks.length<3?ks:ks.filter(k=>k!==q?.key);let r=Math.random()*ks.reduce((a,m)=>a+1+(weak[m]||0),0);return ks.find(m=>(r-=1+(weak[m]||0))<0)||ks[0]};
+const fresh=rs=>{const a=rs.filter(r=>r!==q?.r);return rnd(a.length?a:rs)};
+const next=()=>{clearTimeout(timer);pend=false;if(g.i>=N)return finish();const L=LV[set.lv][2];
+ if(L==='x'){const i=+wpick(PX.map((_,i)=>'x'+i).filter(k=>!g.seen.includes(k))).slice(1),x=PX[i];g.seen.push('x'+i);
+  q={key:'x'+i,f:[x[3]],o:shuffle(x.slice(3,7)),a:`<b>${x[2]}</b>`,w:`${x[0]?x[0]+' + ':''}${x[1]}, present`,t:`${x[0]?`<b>${x[0]} + ${x[1]}</b>`:`<b>${x[1]}</b>`}: ${x[7]} (${x[8]}).`,m:x[2]}}
+ else if(L==='k'){const t=wpick(KR.map(k=>'k'+k[0])).slice(1),k=KR.find(k=>k[0]===t),r=fresh(D.filter(r=>krs(r).includes(k))),l=KL[t];
+  q={r,key:'k'+t,f:r.k[t].split('/'),o:kopts(r,t),a:`<b>${k[1](r.e)}</b>`,w:`${dv(r.n)} ${r.n}, ${r.e[0]}`,t:`This is the <b>${t}</b> form, “${k[2]}”.${l?` Think of ${l[0]} (${l[1]}).`:''}`,m:`${t}, “${k[2]}”`}}
+ else if(L==='d'){const k=wpick(['zcaus','zdes']).slice(1),r=fresh(D.filter(r=>dvs(r).includes(k)));
+  q={r,key:'z'+k,f:r.d[k].split('/'),o:dopts(r,k),a:k==='caus'?`he <b>makes someone</b> ${r.e[0]}`:`he <b>wants to</b> ${r.e[0]}`,w:`${dv(r.n)} ${r.n}`,t:k==='caus'?'“Makes” adds -aya- to a strengthened root (ṇic).':'“Wants to” doubles the root and adds -sa- (san).',m:k==='caus'?'makes someone '+r.e[0]:'wants to '+r.e[0]}}
+ else{const js=[0,1,2,3,4,5,6,7,8].filter(j=>!set.du||j%3!==1),ks=L.flatMap(l=>js.filter(j=>vpool(set,set.lv,l,j).length>1).map(j=>l+'-'+j)),key=wpick(ks),[l,j]=key.split('-').map(Number),pl=vpool(set,set.lv,l,j),ms=[...new Set(pl.map(p=>p[1]))],mm=rnd(ms),r=fresh(pl.filter(p=>p[1]===mm).map(p=>p[0]));
+  const f=cell(r,mm,l,j),[st,e]=cut(mm,kind(r),l,j,f[0]),an=AN.find(a=>a[0]===mm&&a[1]===l&&a[2]===j);
+  q={r,key,f,o:opts(r,mm,l,j),a:eng(r,mm,l,j),w:`${dv(r.n)} ${r.n}, ${PN[mm]}<br>${LK[l][0]} (${LK[l][1]})`,t:`${mm==='K'&&l<4?'Passive: -ya- goes on the root':HT[l]}, and “${SU[j]}” ends in <b>-${e}</b>: ${st}<b>${e}</b>.${an?` Think of ${an[3]} (${an[4]}).`:''}`,m:`${eng(r,mm,l,j).replace(/<.*?>/g,'')}, ${LK[l][0]}${mm==='K'?' passive':''}`}}
+ present()};
+const tick=()=>{const t=performance.now(),dt=document.hidden?0:Math.min(1.5,(t-prev)/1000);prev=t;if(!live||paused)return;used+=dt;
+ if(set.sp){left-=dt;$('bar').style.transform=`scaleX(${Math.max(0,left/set.sp)})`;if(left<=0)answer(null)}};
+setInterval(tick,50);
+const answer=b=>{if(!live)return;live=false;const good=q.f[0],hit=b?.dataset.f===good,ms=[...$('tree').children];ms.forEach(m=>m.disabled=true);
+ const R=ms.find(m=>m.dataset.f===good);R.classList.add('right');move(R);
+ if(hit){g.ok++;if(used<=4)g.fast++;weak[q.key]=Math.max(0,(weak[q.key]||0)-1);$('score').textContent=`${g.ok} of ${N}`;$('tip').textContent=used<=4?'Straight to it!':`Right, in ${used.toFixed(1)} seconds.`;pend=true;timer=setTimeout(next,1000)}
+ else{b?.classList.add('wrong');weak[q.key]=Math.min(4,(weak[q.key]||0)+2);g.missed.push([q.m,good]);
+  $('tip').innerHTML=`${b?'':'Time is up. '}${dv(q.f.join(', '))}${q.t}${q.f[1]?` ${q.f[1]} is also right.`:''}`;$('go').hidden=false;$('go').textContent=g.i<N?'Next mango':'See the result';$('go').focus({preventScroll:true});$('go').scrollIntoView({block:'nearest'})}
+ save()};
+const finish=()=>{live=false;const k=bkey(set.lv);best[k]=Math.max(best[k]||0,g.ok);save();
+ $('intro').hidden=true;$('res').hidden=false;
+ $('res').innerHTML=`<h1>${g.ok} of ${N} mangoes</h1><p>${g.fast} came within four seconds. ${g.missed.length?'Say these aloud, then play again.':g.fast>=9?'This level is ready to leave behind.':'Now try it with less time.'}</p>${g.missed.length?`<ul>${g.missed.slice(0,5).map(([m,f])=>`<li><b>${m}</b>: ${dv(f)} ${f}</li>`).join('')}</ul>`:''}`;
+ $('start').textContent='Play again';if(g.ok>=10&&set.lv<LV.length-1){set.lv++;$('start').textContent='Play the next level'}menu()};
+const OP={pd:[['','Both'],['P','Parasmai'],['A','Ātmane']],kd:[['','All'],['a','Stems in a'],['o','Other stems']],du:[['','With dual'],['x','No dual']],sp:[[0,'No timer'],[12,'12 seconds'],[8,'8 seconds'],[4,'4 seconds']]};
+const btn=(a,v)=>a.map(([k,t])=>`<button data-k="${k}" aria-pressed="${k===v}">${t}</button>`).join('');
+const menu=()=>{live=false;clearTimeout(timer);if($('menu').hidden){$('menu').hidden=false;$('menu').scrollTop=0}
+ $('lv').innerHTML=LV.map((l,i)=>`<button data-i="${i}" aria-pressed="${i===set.lv}"><b>${l[0]}</b><small>${l[1]}${best[bkey(i)]!=null?`. Best ${best[bkey(i)]}`:''}</small></button>`).join('');
+ for(const k in OP)$('o-'+k).innerHTML=btn(OP[k],set[k]);$('gw').hidden=own(set.lv);$('o-pd').parentNode.hidden=!!LV[set.lv][3]};
+for(const k in OP)$('o-'+k).addEventListener('click',e=>{const b=e.target.closest('button');if(b){set[k]=k==='sp'?+b.dataset.k:b.dataset.k;save();menu()}});
+$('lv').addEventListener('click',e=>{const b=e.target.closest('button');if(b){set.lv=+b.dataset.i;$('start').textContent='Start';save();menu()}});
+$('start').addEventListener('click',()=>{g={i:0,ok:0,fast:0,missed:[],seen:[]};q=null;$('menu').hidden=true;scrollTo(0,0);next()});
+$('quit').addEventListener('click',()=>{$('intro').hidden=false;$('res').hidden=true;$('start').textContent='Start';menu()});
+$('tree').addEventListener('click',e=>{const b=e.target.closest('.m');if(b)answer(b)});
+$('go').addEventListener('click',next);
+addEventListener('keydown',e=>{if(live&&!paused&&/^[1-4]$/.test(e.key))answer($('tree').children[e.key-1])});
+new ResizeObserver(()=>{if(q&&!$('stage').hidden)move(live?null:$('tree').querySelector('.right'))}).observe($('stage'));
+// tabs: leaving Play pauses the clock
+const show=v=>{for(const b of $('tabs').children){const on=b.dataset.v===v;b.setAttribute('aria-pressed',on);$(b.dataset.v).hidden=!on;if(on)$('tabs').scrollLeft=b.offsetLeft-$('tabs').clientWidth/2+b.offsetWidth/2}
+ scrollTo(0,0);if(v!=='stage'){paused=true;clearTimeout(timer)}else if(paused){paused=false;if(live)prev=performance.now();else if(pend)next();else if(q)move($('tree').querySelector('.right'))}};
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.v)});
+// a 3 by 3 tile for one lakāra
+const tile=(l,cells,extra='')=>`<div class="tile"><h3>${LK[l][0]} <small>${LK[l][1]}</small></h3><div class="g3"><span></span><i>one</i><i>two</i><i>many</i>${['he','you','I'].map((w,p)=>`<i>${w}</i>${[0,1,2].map(n=>cells(p*3+n)).join('')}`).join('')}</div>${extra}</div>`;
+let em='P',ek='a';
+const endv=()=>{$('ep').innerHTML=btn(Object.entries({P:'Parasmaipada',A:'Ātmanepada',K:'Passive'}),em);$('ek').innerHTML=btn([['a','Stems in a (gaccha-, labha-)'],['o','Other stems (kṛ, dā, krī)']],ek);$('ek').hidden=em==='K';
+ $('eg').innerHTML=LK.map((_,l)=>tile(l,j=>{const c=common(em,ek,l,j),e=base(em,ek,l,j);return`<div class="t ${c?'eq':'dep'}">${dv((c?[e[0]]:e).join(', '))}${c?(e[0]!==c?`-${e[0].slice(0,e[0].length-c.length)}-${c}`:'-'+c):e.map((x,i)=>`<span class="nw">-${x}${i<e.length-1?',':''}</span>`).join(' ')}</div>`},`<p>${em==='K'&&l<4?'-ya- goes on the root':HT[l]}.</p>`)).join('')};
+$('ep').addEventListener('click',e=>{const b=e.target.closest('button');if(b){em=b.dataset.k;endv()}});$('ek').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ek=b.dataset.k;endv()}});endv();
+let tv='gam',tm='P';
+const tab=()=>{const r=D.find(r=>r.n===tv),ms=Object.keys(r.f);if(!r.f[tm])tm=ms[0];
+ const at=[...$('vw').children].map(d=>d.scrollLeft);$('vw').innerHTML=[['Parasmai',r=>r.f.P&&!r.f.A],['Ātmane',r=>r.f.A&&!r.f.P],['Both',r=>r.f.A&&r.f.P]].map(([t,f])=>`<div><b>${t}</b>${D.filter(f).map(r=>`<button class="deva" data-k="${r.n}" aria-pressed="${r.n===tv}" aria-label="${r.n}">${deva(r.n)}</button>`).join('')}</div>`).join('');[...$('vw').children].forEach((d,i)=>d.scrollLeft=at[i]||0);
+ $('tn').textContent=`${r.n}, to ${ew(r,tm)[0]} (class ${r.c})`;$('tp').innerHTML=btn(ms.map(m=>[m,PN[m][0].toUpperCase()+PN[m].slice(1)]),tm);
+ $('tnote').textContent=r.n==='as'?'Only the first four belong to as. The other six are borrowed from bhū.':r.n==='bhuj'&&tm==='P'?'In parasmaipada bhuj means protect; in ātmanepada it means eat.':r.n==='śru'?'Listed in class 1, but its present stem is śṛṇu, so it works like class 5.':r.n==='brū'&&tm!=='K'?'Outside the first four, brū is replaced by vac.':'';
+ $('tg').innerHTML=LK.map((_,l)=>tile(l,j=>`<div class="t">${cell(r,tm,l,j).slice(0,1).map(f=>{const[a,b]=cut(tm,kind(r),l,j,f);return`${dv(f)}<span>${a}<b>${b}</b></span>`}).join('')}${cell(r,tm,l,j)[1]&&!/āmbabhūv|āñcak/.test(cell(r,tm,l,j)[1])?`<small>or ${cell(r,tm,l,j)[1]}</small>`:''}</div>`,l===6&&cell(r,tm,6,0).some(f=>/āñcak/.test(f))?`<p>${r.n==='hu'?'Also juhavāñcakāra. ':''}babhūva or āsa can stand in place of the kṛ part.</p>`:'')).join('');
+ $('kb').innerHTML=KR.filter(k=>r.k[k[0]]).map(k=>[k[0],k[2],r.k[k[0]]]).concat(r.d.caus?[['ṇic','makes someone do',r.d.caus]]:[],r.d.des?[['san','wants to do',r.d.des]]:[]).map(([a,b,f])=>`<tr><th><b>${a}</b>${b}</th><td>${dv(f.replace(/\//g,', '))}${f.replace(/\//g,', ')}</td></tr>`).join('')};
+$('vw').addEventListener('click',e=>{const b=e.target.closest('button');if(b){tv=b.dataset.k;tab()}});$('tp').addEventListener('click',e=>{const b=e.target.closest('button');if(b){tm=b.dataset.k;tab()}});tab();
+const WH=[['he',0],['they all',2],['you',3],['you all',5],['I',6],['we all',8]];let wh=0;
+const rem=()=>{$('mean').innerHTML=btn(WH.map(w=>[w[1],w[0]]),wh);$('cards').innerHTML=['P','A','K'].map(m=>{const a=AN.filter(x=>x[2]===wh&&x[0]===m);return a.length?`<div><h2>${PN[m]}</h2>${a.map(x=>`<section><small>${LK[x[1]][0]}, ${LK[x[1]][1]}</small>${dv(x[3])}${x[3].replace(x[6],`<b>${x[6]}</b>`)}<small>${x[5]} (${x[4]})</small></section>`).join('')}</div>`:''}).join('')};
+$('mean').addEventListener('click',e=>{const b=e.target.closest('button');if(b){wh=+b.dataset.k;rem()}});rem();
+const li=(a,b)=>`<li><div>${a}</div><div>${b}</div></li>`,nm=f=>D.filter(f).map(r=>r.n).join(', ');
+$('rl').innerHTML=`<div class="rg"><h2>Which pada does a verb take?</h2><ul>${li('<b>Parasmaipada only</b>','The usual case when nothing else applies (1.3.78). Here: '+nm(r=>r.f.P&&!r.f.A)+'.')}${li('<b>Ātmanepada only</b>','The verb list marks these verbs (1.3.12). Here: '+nm(r=>r.f.A&&!r.f.P)+'.')}${li('<b>Both</b>','Ātmanepada when the result comes to the doer, parasmaipada when it goes to someone else (1.3.72): yajate, he worships for himself; yajati, the priest worships for another. Here: '+nm(r=>r.f.A&&r.f.P)+'.')}${li('<b>Passive</b>','Always ātmanepada endings (1.3.13). The doer goes into tṛtīyā: rāmeṇa phalaṃ khādyate, the fruit is eaten by Rāma.')}</ul></div>
+<div class="rg"><h2>Prefixes and senses that decide the pada</h2><ul>${PX.map(x=>li(`${dv(x[3])}<b>${x[3]}</b>, ${x[2]}`,`${x[0]?x[0]+' + ':''}${x[1]}: ${x[7]} (${x[8]}).`)).join('')}</ul></div>
+<div class="rg"><h2>Small words that force a lakāra</h2><ul>${[['gacchati sma','he used to go, he went','sma with laṭ makes it past (3.2.118).'],['mā gamaḥ','do not go','mā takes luṅ (3.3.175), and the a- in front drops (6.4.74).'],['purā gacchati','he will go soon','purā and yāvat, when they show certainty, take laṭ for the future (3.3.4).'],['yadi avadiṣyat, agamiṣyam','if he had said so, I would have gone','A condition that was not met takes lṛṅ in both halves (3.3.139).']].map(x=>li(`${dv(x[0])}<b>${x[0]}</b>, ${x[1]}`,x[2])).join('')}</ul></div>
+<div class="rg"><h2>Kṛdanta rules</h2><ul>${[['snātvā bhuṅkte','having bathed, he eats','ktvā needs the same doer for both actions, and marks the earlier one (3.4.21).'],['āgatya, vijitya','having come, having won','With a prefix, ktvā becomes lyap: -ya, or -tya after a short vowel (7.1.37).'],['bhoktum icchati','he wants to eat','With verbs of wishing, tumun needs the same doer (3.3.158).'],['rāmeṇa gantavyam','Rāma must go','tavya and anīyar put the doer in tṛtīyā, or in ṣaṣṭhī (2.3.71).'],['rāmaḥ grāmaṃ gataḥ','Rāma has gone to the village','kta is usually passive, but verbs of going and verbs without an object use it for the doer (3.4.72).']].map(x=>li(`${dv(x[0])}<b>${x[0]}</b>, ${x[1]}`,x[2])).join('')}</ul></div>`;
+{const ex=i=>`${dv(PS[i][0])}${PS[i][0]}, ${PS[i][1]}`;
+$('pk').innerHTML=li(`<b>Always parasmaipada</b><br>${nm(r=>r.f.P&&!r.f.A)}`,ex(0)+ex(1))+li(`<b>Always ātmanepada</b><br>${nm(r=>r.f.A&&!r.f.P)}`,ex(2)+ex(3))+li(`<b>Both (ubhayapada)</b><br>${nm(r=>r.f.A&&r.f.P)}`,'The speaker chooses by who gets the result. See the pairs below.');
+$('pb').innerHTML=PB.map(x=>li(`<small>Parasmaipada</small>${dv(x[1])}${x[1].replace(x[5],`<b>${x[5]}</b>`)}<br>${x[2]}`,`<small>Ātmanepada</small>${dv(x[3])}${x[3].replace(x[6],`<b>${x[6]}</b>`)}<br>${x[4]}`)).join('')+li('<b>bhuj is special</b>','Here the pada changes the meaning itself: protect or eat (1.3.66). The words in these lines are kept apart, without sandhi, so they are easy to see.');
+$('px').innerHTML=PC.map(x=>li(`${dv(x[0])}<b>${x[0]}</b>, ${x[1]}`,`${dv(x[2])}<b>${x[2]}</b>, ${x[3]}`)).join('')+li('More of these','The Rules tab lists them with their sūtras, and the level “Pada changes” drills them.')}
+{const g=(l,n='gam')=>cell(D.find(r=>r.n===n),'P',l,0)[0],c=(l,t)=>`<div><strong>${LK[l][0]}</strong>${dv(g(l))}<small>${g(l)}</small><small>${t}</small></div>`,b=(h,x)=>`<div><h2>${h}</h2><div class="c">${x.join('')}</div></div>`;
+$('tmap').innerHTML=b('Past',[c(6,'he went, long ago, unseen'),c(1,'he went, before today'),c(7,'he went, any time, even today')])+b('Now',[c(0,'he goes')])+b('Future',[c(4,'he will go'),c(5,'he will go, not today')])+b('Not a fact',[c(2,'let him go'),c(3,'he should go'),c(8,'may he go, a blessing'),c(9,'he would have gone')]);
+$('lx').innerHTML=LE.map((x,l)=>{const f=g(l,x[4]);return li(`<b>${LK[l][0]}</b>, ${LK[l][1]}<br>${x[0]} (${x[5]})<br><small>Sign: ${x[1]}</small>`,`${dv(x[2])}${x[2].replace(f,`<b>${f}</b>`)}<br>${x[3]}`)}).join('')+li('About these lines','The words are kept apart, without sandhi, so the verb is easy to see.')}
+let lb='gam';
+const lcmp=()=>{const r=D.find(r=>r.n===lb),m=r.f.P?'P':'A';$('lvb').innerHTML=['gam','bhū','kṛ','dā','dṛś','vad','labh','sev'].map(n=>`<button data-k="${n}" aria-pressed="${n===lb}">${deva(n)} ${n}</button>`).join('');
+ $('lf').innerHTML=LK.map((_,l)=>{const f=cell(r,m,l,0)[0],[a,b]=cut(m,kind(r),l,0,f);return`<tr><th><b>${LK[l][0]}</b>${LK[l][1]}</th><td>${dv(f)}${a}<b>${b}</b></td><td>${eng(r,m,l,0)}</td></tr>`}).join('');
+ $('ln').textContent=`These are the “he” forms in ${PN[m]}. The Table tab has all the persons.`};
+$('lvb').addEventListener('click',e=>{const b=e.target.closest('button');if(b){lb=b.dataset.k;lcmp()}});lcmp();
+let pv='pac';
+const cmp=()=>{const r=D.find(r=>r.n===pv);$('pv').innerHTML=['pac','nī','dā','kṛ','krī','gam','labh'].map(n=>`<button data-k="${n}" aria-pressed="${n===pv}">${deva(n)} ${n}</button>`).join('');
+ $('pf').innerHTML=[[0,0],[0,2],[0,6],[1,0],[1,2],[2,0],[4,0]].map(([l,j])=>`<tr><th><b>${SU[j]}</b>${LK[l][0]}, ${LK[l][1]}</th>${['P','A'].map(m=>{if(!r.f[m])return'<td>not used</td>';const f=cell(r,m,l,j)[0],[a,b]=cut(m,kind(r),l,j,f);return`<td>${dv(f)}${a}<b>${b}</b></td>`}).join('')}</tr>`).join('');
+ $('pn').textContent=r.f.P&&r.f.A?`${r.n}, to ${r.e[0]}, takes both sets.`:`${r.n}, to ${r.e[0]}, is fixed in ${r.f.P?'parasmaipada':'ātmanepada'}.`};
+$('pv').addEventListener('click',e=>{const b=e.target.closest('button');if(b){pv=b.dataset.k;cmp()}});cmp();
+menu();
+</script></body></html>
